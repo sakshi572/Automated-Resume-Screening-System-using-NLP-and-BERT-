@@ -1,0 +1,18 @@
+Ananya Sharma
+Email: ananya.sharma@example.com | Phone: +91 91234-56789
+Portfolio: https://ananya-demo.example.com | Gender: Female
+
+Summary
+Full-stack developer focused on Python web services and modern JavaScript interfaces. She thrives in Agile product teams.
+
+Work Experience
+Software Engineer, Vindhya Apps | Jan 2024 - Jun 2026
+- Developed web APIs with Python, Flask, and SQL (MySQL) alongside React frontends.
+- Containerized staging environments with Docker and collaborated via Git and Agile sprints.
+- Explored introductory pandas scripts for analytics exports.
+
+Education
+B.Tech in Computer Science, Fictional National University | Aug 2019 - May 2023
+
+Certifications
+- AWS Certified Cloud Practitioner (2024)

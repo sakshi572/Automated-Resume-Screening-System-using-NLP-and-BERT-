@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Resume Screening — NLP + BIRT</title>
+  <meta name="description" content="Explainable AI resume screening with NLP skill extraction, semantic matching, blind mode, and BIRT SQLite reporting." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M10 8h8l4 4v12a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='12' y1='17' x2='20' y2='17' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='12' y1='21' x2='17' y2='21' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </span>
+        <span>Resume Screening NLP</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="/">Screen Resumes</a>
+        <a class="nav-link" href="/history">History</a>
+      </nav>
+
+      <div class="status-group">
+        <span id="engineBadge" class="engine-badge">Checking engine…</span>
+        <span id="categoryModelBadge" class="engine-badge">Model: checking…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Screen &amp; Rank Resumes</h1>
+        <p class="page-subtitle">
+          Match candidate resumes against a job description using NLP skill extraction, semantic similarity,
+          non-overlapping work experience, and certification matching — with line-by-line evidence.
+        </p>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="alert alert-error hidden" role="alert">
+      <span id="errorText"></span>
+      <button type="button" class="alert-close" id="closeErrorBtn" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <div id="warningBanner" class="alert alert-warning hidden" role="status">
+      <span id="warningText"></span>
+      <button type="button" class="alert-close" id="closeWarningBtn" aria-label="Dismiss warning">&times;</button>
+    </div>
+
+    <section class="card" aria-label="Screening configuration">
+      <form id="screenForm" novalidate>
+        <div class="workspace-grid">
+          <div>
+            <div class="field">
+              <label for="screeningTitle">Screening Title <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+              <input id="screeningTitle" name="title" type="text" maxlength="120" placeholder="e.g., Backend Engineer — Batch A" />
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label for="jobDescription">Job Description</label>
+                <button type="button" class="btn-link" id="loadSampleBtn">Load sample JD</button>
+              </div>
+              <textarea id="jobDescription" name="job_description" placeholder="Paste the full job description including required skills (e.g., Python, FastAPI, SQL, Docker, C++), years of experience, and preferred certifications…"></textarea>
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label for="fileInput">Upload Resumes</label>
+              <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop resume files here or click to browse">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <p class="dropzone-title">Drag &amp; drop resumes here, or click to browse</p>
+                <p class="dropzone-hint">Accepts PDF, DOCX, and TXT &middot; Max 5 MB per file</p>
+                <input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt" class="hidden" />
+              </div>
+
+              <ul id="fileList" class="file-list" aria-live="polite"></ul>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <strong>Blind Mode</strong>
+                <span>Masks name, email, phone, links, and gendered words before matching &amp; display.</span>
+              </div>
+              <label class="switch" aria-label="Toggle blind mode">
+                <input id="blindMode" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <div class="weights-strip" aria-label="Scoring weights">
+            <span><strong>Score weights (100 pts):</strong></span>
+            <span><span class="weight-dot" style="background:var(--c-skills)"></span>Skills 50</span>
+            <span><span class="weight-dot" style="background:var(--c-similarity)"></span>Similarity 25</span>
+            <span><span class="weight-dot" style="background:var(--c-experience)"></span>Experience 15</span>
+            <span><span class="weight-dot" style="background:var(--c-certs)"></span>Certifications 10</span>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-secondary" id="clearFormBtn">Clear</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span id="submitSpinner" class="spinner-sm hidden" aria-hidden="true"></span>
+              <span id="submitLabel">Screen &amp; Rank Resumes</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="state-panel hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <h3>Screening resumes…</h3>
+      <p>Parsing documents, extracting skills and date ranges, computing similarity, and saving results to SQLite.</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="state-panel">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <h3>No screening results yet</h3>
+      <p>Paste a job description (or click <strong>Load sample JD</strong>), drop one or more PDF, DOCX, or TXT resumes, and click <strong>Screen &amp; Rank Resumes</strong>.</p>
+    </div>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section hidden" aria-label="Screening results">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:0">
+          <div>
+            <h2 id="resTitle" class="card-title">Screening Results</h2>
+            <p id="resMeta" class="card-desc"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span id="resMethodBadge" class="badge badge-info"></span>
+            <span id="resBlindBadge" class="badge badge-warn hidden">Blind Mode Active</span>
+            <a id="exportCsvBtn" class="btn btn-secondary btn-sm" href="#" download>Export CSV</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Candidates Ranked</div>
+          <div id="kpiCount" class="kpi-value">0</div>
+          <div class="kpi-sub">Saved to SQLite for BIRT</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top Score</div>
+          <div id="kpiTop" class="kpi-value">0.0</div>
+          <div class="kpi-sub">Out of 100 points</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Average Score</div>
+          <div id="kpiAvg" class="kpi-value">0.0</div>
+          <div class="kpi-sub">Across uploaded batch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">JD Requirements</div>
+          <div id="kpiReqs" class="kpi-value">0</div>
+          <div id="kpiReqsSub" class="kpi-sub">Skills extracted</div>
+        </div>
+      </div>
+
+      <!-- Score Breakdown Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Score Breakdown Comparison</h2>
+            <p class="card-desc">Click any candidate bar to inspect line-by-line evidence and scoring math.</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--c-skills)"></span>Skills (50)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--c-similarity)"></span>Similarity (25)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--c-experience)"></span>Experience (15)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--c-certs)"></span>Certs (10)</span>
+          </div>
+        </div>
+        <div id="scoreChart" class="chart-container"></div>
+      </div>
+
+      <!-- Ranked Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Ranked Candidates</h2>
+            <p class="card-desc">Predicted category is informational only and never changes a candidate's score.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Candidate</th>
+                <th>Total / 100</th>
+                <th>Skills / 50</th>
+                <th>Sim / 25</th>
+                <th>Exp / 15</th>
+                <th>Certs / 10</th>
+                <th>Skill Match</th>
+                <th>Experience</th>
+                <th>Category (info)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rankedTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Skill-Gap Summary -->
+      <div id="skillGapCard" class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Skill-Gap Summary</h2>
+            <p class="card-desc">Percentage of screened candidates who matched each skill requested in the job description.</p>
+          </div>
+        </div>
+        <div id="skillGapGrid" class="gap-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Candidate Details Drawer -->
+  <div id="detailDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerTitle">Candidate Details</h2>
+          <p id="drawerSubtitle" class="card-desc"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeDrawerBtn">Close</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

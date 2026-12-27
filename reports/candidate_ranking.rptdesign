@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer (Automated-Resume-Screening-NLP-BIRT)</property>
+    <property name="units">in</property>
+    <property name="title">Candidate Ranking Report</property>
+
+    <parameters>
+        <scalar-parameter name="screening_id" id="10">
+            <text-property name="promptText">Enter Screening ID (from History page):</text-property>
+            <property name="valueType">static</property>
+            <property name="dataType">integer</property>
+            <property name="isRequired">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">1</value>
+            </simple-property-list>
+            <property name="controlType">text-box</property>
+        </scalar-parameter>
+    </parameters>
+
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="SQLiteScreeningDB" id="20">
+            <property name="odaDriverClass">org.sqlite.JDBC</property>
+            <property name="odaURL">jdbc:sqlite:../data/screening.db</property>
+            <property name="odaUser"></property>
+            <property name="odaPassword"></property>
+        </oda-data-source>
+    </data-sources>
+
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="CandidateRankingDS" id="30">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">p_screening_id</property>
+                    <property name="paramName">screening_id</property>
+                    <property name="dataType">integer</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <property name="dataSource">SQLiteScreeningDB</property>
+            <xml-property name="queryText"><![CDATA[
+SELECT
+    s.id AS screening_id,
+    s.title AS screening_title,
+    s.similarity_method,
+    CASE WHEN s.blind_mode = 1 THEN 'Blind Mode' ELSE 'Standard' END AS mode_label,
+    s.created_at AS screening_date,
+    c.rank,
+    c.display_name,
+    ROUND(c.total_score, 2) AS total_score,
+    ROUND(c.skills_score, 2) AS skills_score,
+    ROUND(c.similarity_score, 2) AS similarity_score,
+    ROUND(c.experience_score, 2) AS experience_score,
+    ROUND(c.certifications_score, 2) AS certifications_score,
+    ROUND(c.experience_years, 2) AS experience_years,
+    c.matched_skills_count,
+    c.missing_skills_count,
+    c.certifications_count,
+    COALESCE(c.predicted_category, 'Not trained') AS predicted_category
+FROM screenings s
+INNER JOIN candidates c ON c.screening_id = s.id
+WHERE s.id = ?
+ORDER BY c.rank ASC
+            ]]></xml-property>
+            <list-property name="resultSet">
+                <structure><property name="position">1</property><property name="name">screening_id</property><property name="dataType">integer</property></structure>
+                <structure><property name="position">2</property><property name="name">screening_title</property><property name="dataType">string</property></structure>
+                <structure><property name="position">3</property><property name="name">similarity_method</property><property name="dataType">string</property></structure>
+                <structure><property name="position">4</property><property name="name">mode_label</property><property name="dataType">string</property></structure>
+                <structure><property name="position">5</property><property name="name">screening_date</property><property name="dataType">string</property></structure>
+                <structure><property name="position">6</property><property name="name">rank</property><property name="dataType">integer</property></structure>
+                <structure><property name="position">7</property><property name="name">display_name</property><property name="dataType">string</property></structure>
+                <structure><property name="position">8</property><property name="name">total_score</property><property name="dataType">float</property></structure>
+                <structure><property name="position">9</property><property name="name">skills_score</property><property name="dataType">float</property></structure>
+                <structure><property name="position">10</property><property name="name">similarity_score</property><property name="dataType">float</property></structure>
+                <structure><property name="position">11</property><property name="name">experience_score</property><property name="dataType">float</property></structure>
+                <structure><property name="position">12</property><property name="name">certifications_score</property><property name="dataType">float</property></structure>
+                <structure><property name="position">13</property><property name="name">experience_years</property><property name="dataType">float</property></structure>
+                <structure><property name="position">14</property><property name="name">matched_skills_count</property><property name="dataType">integer</property></structure>
+                <structure><property name="position">15</property><property name="name">missing_skills_count</property><property name="dataType">integer</property></structure>
+                <structure><property name="position">16</property><property name="name">certifications_count</property><property name="dataType">integer</property></structure>
+                <structure><property name="position">17</property><property name="name">predicted_category</property><property name="dataType">string</property></structure>
+            </list-property>
+        </oda-data-set>
+    </data-sets>
+
+    <styles>
+        <style name="report-title" id="40">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">18pt</property>
+            <property name="fontWeight">bold</property>
+            <property name="color">#0F766E</property>
+        </style>
+        <style name="header-cell" id="41">
+            <property name="backgroundColor">#0F766E</property>
+            <property name="color">#FFFFFF</property>
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">9pt</property>
+            <property name="fontWeight">bold</property>
+            <property name="paddingTop">6pt</property>
+            <property name="paddingBottom">6pt</property>
+            <property name="paddingLeft">5pt</property>
+            <property name="paddingRight">5pt</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderBottomColor">#115E59</property>
+        </style>
+        <style name="detail-cell" id="42">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">9pt</property>
+            <property name="color">#111827</property>
+            <property name="paddingTop">5pt</property>
+            <property name="paddingBottom">5pt</property>
+            <property name="paddingLeft">5pt</property>
+            <property name="paddingRight">5pt</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">0.5pt</property>
+            <property name="borderBottomColor">#E5E7EB</property>
+        </style>
+    </styles>
+
+    <page-setup>
+        <simple-master-page name="LandscapeMaster" id="50">
+            <property name="orientation">landscape</property>
+            <property name="topMargin">0.5in</property>
+            <property name="bottomMargin">0.5in</property>
+            <property name="leftMargin">0.5in</property>
+            <property name="rightMargin">0.5in</property>
+            <page-footer>
+                <text id="51">
+                    <property name="fontFamily">sans-serif</property>
+                    <property name="fontSize">8pt</property>
+                    <property name="color">#6B7280</property>
+                    <property name="contentType">plain</property>
+                    <text-property name="content">Automated-Resume-Screening-NLP-BIRT | Score = Skills (50) + Similarity (25) + Experience (15) + Certifications (10). Predicted category does NOT affect score.</text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+
+    <body>
+        <label id="60">
+            <property name="style">report-title</property>
+            <text-property name="text">Candidate Ranking Report</text-property>
+        </label>
+        <text id="61">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">9.5pt</property>
+            <property name="color">#4B5563</property>
+            <property name="marginBottom">12pt</property>
+            <property name="contentType">html</property>
+            <text-property name="content"><![CDATA[Screening ID: <value-of>params["screening_id"].value</value-of> &nbsp;|&nbsp; Source: SQLite (data/screening.db)]]></text-property>
+        </text>
+
+        <table id="70">
+            <property name="width">100%</property>
+            <property name="dataSet">CandidateRankingDS</property>
+            <list-property name="boundDataColumns">
+                <structure><property name="name">screening_title</property><expression name="expression" type="javascript">dataSetRow["screening_title"]</expression><property name="dataType">string</property></structure>
+                <structure><property name="name">similarity_method</property><expression name="expression" type="javascript">dataSetRow["similarity_method"]</expression><property name="dataType">string</property></structure>
+                <structure><property name="name">mode_label</property><expression name="expression" type="javascript">dataSetRow["mode_label"]</expression><property name="dataType">string</property></structure>
+                <structure><property name="name">rank</property><expression name="expression" type="javascript">dataSetRow["rank"]</expression><property name="dataType">integer</property></structure>
+                <structure><property name="name">display_name</property><expression name="expression" type="javascript">dataSetRow["display_name"]</expression><property name="dataType">string</property></structure>
+                <structure><property name="name">total_score</property><expression name="expression" type="javascript">dataSetRow["total_score"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">skills_score</property><expression name="expression" type="javascript">dataSetRow["skills_score"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">similarity_score</property><expression name="expression" type="javascript">dataSetRow["similarity_score"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">experience_score</property><expression name="expression" type="javascript">dataSetRow["experience_score"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">certifications_score</property><expression name="expression" type="javascript">dataSetRow["certifications_score"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">experience_years</property><expression name="expression" type="javascript">dataSetRow["experience_years"]</expression><property name="dataType">float</property></structure>
+                <structure><property name="name">matched_skills_count</property><expression name="expression" type="javascript">dataSetRow["matched_skills_count"]</expression><property name="dataType">integer</property></structure>
+                <structure><property name="name">missing_skills_count</property><expression name="expression" type="javascript">dataSetRow["missing_skills_count"]</expression><property name="dataType">integer</property></structure>
+                <structure><property name="name">predicted_category</property><expression name="expression" type="javascript">dataSetRow["predicted_category"]</expression><property name="dataType">string</property></structure>
+                <structure><property name="name">avg_total</property><property name="dataType">float</property><property name="aggregateFunction">AVE</property><list-property name="arguments"><structure><property name="name">Expression</property><expression name="value" type="javascript">row["total_score"]</expression></structure></list-property></structure>
+                <structure><property name="name">cnt_candidates</property><property name="dataType">integer</property><property name="aggregateFunction">COUNT</property><list-property name="arguments"><structure><property name="name">Expression</property><expression name="value" type="javascript">row["rank"]</expression></structure></list-property></structure>
+            </list-property>
+
+            <column id="71"><property name="width">0.55in</property></column>
+            <column id="72"><property name="width">2.0in</property></column>
+            <column id="73"><property name="width">0.85in</property></column>
+            <column id="74"><property name="width">0.75in</property></column>
+            <column id="75"><property name="width">0.7in</property></column>
+            <column id="76"><property name="width">0.7in</property></column>
+            <column id="77"><property name="width">0.7in</property></column>
+            <column id="78"><property name="width">0.75in</property></column>
+            <column id="79"><property name="width">0.75in</property></column>
+            <column id="80"><property name="width">0.75in</property></column>
+            <column id="81"><property name="width">1.5in</property></column>
+
+            <header>
+                <row id="90">
+                    <cell id="91"><property name="style">header-cell</property><label id="191"><text-property name="text">Rank</text-property></label></cell>
+                    <cell id="92"><property name="style">header-cell</property><label id="192"><text-property name="text">Candidate</text-property></label></cell>
+                    <cell id="93"><property name="style">header-cell</property><label id="193"><text-property name="text">Total / 100</text-property></label></cell>
+                    <cell id="94"><property name="style">header-cell</property><label id="194"><text-property name="text">Skills / 50</text-property></label></cell>
+                    <cell id="95"><property name="style">header-cell</property><label id="195"><text-property name="text">Sim / 25</text-property></label></cell>
+                    <cell id="96"><property name="style">header-cell</property><label id="196"><text-property name="text">Exp / 15</text-property></label></cell>
+                    <cell id="97"><property name="style">header-cell</property><label id="197"><text-property name="text">Cert / 10</text-property></label></cell>
+                    <cell id="98"><property name="style">header-cell</property><label id="198"><text-property name="text">Exp (Yrs)</text-property></label></cell>
+                    <cell id="99"><property name="style">header-cell</property><label id="199"><text-property name="text">Matched</text-property></label></cell>
+                    <cell id="100"><property name="style">header-cell</property><label id="200"><text-property name="text">Missing</text-property></label></cell>
+                    <cell id="101"><property name="style">header-cell</property><label id="201"><text-property name="text">Category (Info Only)</text-property></label></cell>
+                </row>
+            </header>
+
+            <detail>
+                <row id="110">
+                    <cell id="111"><property name="style">detail-cell</property><data id="211"><property name="resultSetColumn">rank</property></data></cell>
+                    <cell id="112"><property name="style">detail-cell</property><data id="212"><property name="fontWeight">bold</property><property name="resultSetColumn">display_name</property></data></cell>
+                    <cell id="113"><property name="style">detail-cell</property><data id="213"><property name="fontWeight">bold</property><property name="resultSetColumn">total_score</property></data></cell>
+                    <cell id="114"><property name="style">detail-cell</property><data id="214"><property name="resultSetColumn">skills_score</property></data></cell>
+                    <cell id="115"><property name="style">detail-cell</property><data id="215"><property name="resultSetColumn">similarity_score</property></data></cell>
+                    <cell id="116"><property name="style">detail-cell</property><data id="216"><property name="resultSetColumn">experience_score</property></data></cell>
+                    <cell id="117"><property name="style">detail-cell</property><data id="217"><property name="resultSetColumn">certifications_score</property></data></cell>
+                    <cell id="118"><property name="style">detail-cell</property><data id="218"><property name="resultSetColumn">experience_years</property></data></cell>
+                    <cell id="119"><property name="style">detail-cell</property><data id="219"><property name="resultSetColumn">matched_skills_count</property></data></cell>
+                    <cell id="120"><property name="style">detail-cell</property><data id="220"><property name="resultSetColumn">missing_skills_count</property></data></cell>
+                    <cell id="121"><property name="style">detail-cell</property><data id="221"><property name="resultSetColumn">predicted_category</property></data></cell>
+                </row>
+            </detail>
+
+            <footer>
+                <row id="130">
+                    <cell id="131">
+                        <property name="colSpan">2</property>
+                        <property name="style">detail-cell</property>
+                        <text id="231">
+                            <property name="fontWeight">bold</property>
+                            <property name="contentType">html</property>
+                            <text-property name="content"><![CDATA[Total Candidates: <value-of>row["cnt_candidates"]</value-of>]]></text-property>
+                        </text>
+                    </cell>
+                    <cell id="133">
+                        <property name="colSpan">9</property>
+                        <property name="style">detail-cell</property>
+                        <text id="233">
+                            <property name="fontWeight">bold</property>
+                            <property name="contentType">html</property>
+                            <text-property name="content"><![CDATA[Average Score: <value-of>row["avg_total"]</value-of> / 100]]></text-property>
+                        </text>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

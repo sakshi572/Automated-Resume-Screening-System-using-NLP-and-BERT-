@@ -1,0 +1,17 @@
+Siddharth Rao
+Email: siddharth.rao@example.com | Phone: +91 90001-22334
+LinkedIn: https://linkedin.com/in/siddharth-rao-demo
+
+Summary
+Digital marketing analyst with 3 years of campaign optimization experience. He focuses on ROI reporting and audience growth.
+
+Work Experience
+Marketing Analyst, Malabar Retail Group | Jan 2023 - Dec 2025
+- Built weekly campaign performance dashboards in Tableau and Microsoft Excel.
+- Coordinated SEO, paid media, and content calendars across regional teams.
+
+Education
+BBA in Marketing, Example Business School | Jul 2019 - May 2022
+
+Certifications
+- Google Data Analytics Certificate (2023)

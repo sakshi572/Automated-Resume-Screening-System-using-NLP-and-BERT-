@@ -1,0 +1,333 @@
+{
+  "description": "Editable skills, synonyms, and certifications catalog for Automated-Resume-Screening-NLP-BIRT. Add or remove entries without changing Python code.",
+  "skills": {
+    "Python": {
+      "category": "Programming Languages",
+      "synonyms": ["python3", "python 3", "py"]
+    },
+    "Java": {
+      "category": "Programming Languages",
+      "synonyms": ["core java", "java se", "java ee", "jdk"]
+    },
+    "C++": {
+      "category": "Programming Languages",
+      "synonyms": ["cpp", "c plus plus"]
+    },
+    "C#": {
+      "category": "Programming Languages",
+      "synonyms": ["csharp", "c sharp"]
+    },
+    "C": {
+      "category": "Programming Languages",
+      "synonyms": ["c language", "ansi c"]
+    },
+    "JavaScript": {
+      "category": "Programming Languages",
+      "synonyms": ["js", "es6", "ecmascript", "vanilla js"]
+    },
+    "TypeScript": {
+      "category": "Programming Languages",
+      "synonyms": ["ts"]
+    },
+    "Go": {
+      "category": "Programming Languages",
+      "synonyms": ["golang"]
+    },
+    "Rust": {
+      "category": "Programming Languages",
+      "synonyms": []
+    },
+    "R": {
+      "category": "Programming Languages",
+      "synonyms": ["r programming", "r language"]
+    },
+    "SQL": {
+      "category": "Databases",
+      "synonyms": ["structured query language", "t-sql", "pl/sql"]
+    },
+    "PostgreSQL": {
+      "category": "Databases",
+      "synonyms": ["postgres", "psql"]
+    },
+    "MySQL": {
+      "category": "Databases",
+      "synonyms": ["mariadb"]
+    },
+    "SQLite": {
+      "category": "Databases",
+      "synonyms": ["sqlite3"]
+    },
+    "MongoDB": {
+      "category": "Databases",
+      "synonyms": ["mongo"]
+    },
+    "Redis": {
+      "category": "Databases",
+      "synonyms": []
+    },
+    "Oracle DB": {
+      "category": "Databases",
+      "synonyms": ["oracle database", "oracle sql"]
+    },
+    "FastAPI": {
+      "category": "Backend Frameworks",
+      "synonyms": ["fast api"]
+    },
+    "Django": {
+      "category": "Backend Frameworks",
+      "synonyms": ["django rest framework", "drf"]
+    },
+    "Flask": {
+      "category": "Backend Frameworks",
+      "synonyms": []
+    },
+    "Node.js": {
+      "category": "Backend Frameworks",
+      "synonyms": ["nodejs", "node js"]
+    },
+    "Express.js": {
+      "category": "Backend Frameworks",
+      "synonyms": ["expressjs", "express js"]
+    },
+    "Spring Boot": {
+      "category": "Backend Frameworks",
+      "synonyms": ["spring framework", "springboot"]
+    },
+    ".NET": {
+      "category": "Backend Frameworks",
+      "synonyms": ["dotnet", "asp.net", "asp.net core", ".net core"]
+    },
+    "REST API": {
+      "category": "Backend Frameworks",
+      "synonyms": ["restful api", "rest apis", "restful apis", "restful services", "web api"]
+    },
+    "GraphQL": {
+      "category": "Backend Frameworks",
+      "synonyms": []
+    },
+    "Microservices": {
+      "category": "Architecture",
+      "synonyms": ["microservice architecture", "microservices architecture"]
+    },
+    "HTML": {
+      "category": "Frontend",
+      "synonyms": ["html5"]
+    },
+    "CSS": {
+      "category": "Frontend",
+      "synonyms": ["css3", "scss", "sass"]
+    },
+    "React": {
+      "category": "Frontend",
+      "synonyms": ["reactjs", "react.js"]
+    },
+    "Angular": {
+      "category": "Frontend",
+      "synonyms": ["angularjs"]
+    },
+    "Vue.js": {
+      "category": "Frontend",
+      "synonyms": ["vuejs", "vue"]
+    },
+    "Next.js": {
+      "category": "Frontend",
+      "synonyms": ["nextjs"]
+    },
+    "Machine Learning": {
+      "category": "AI & Data Science",
+      "synonyms": ["ml", "supervised learning", "unsupervised learning"]
+    },
+    "Deep Learning": {
+      "category": "AI & Data Science",
+      "synonyms": ["dl", "neural networks", "cnn", "rnn", "transformers"]
+    },
+    "NLP": {
+      "category": "AI & Data Science",
+      "synonyms": ["natural language processing", "text mining", "spacy", "nltk", "huggingface"]
+    },
+    "scikit-learn": {
+      "category": "AI & Data Science",
+      "synonyms": ["sklearn", "scikit learn"]
+    },
+    "PyTorch": {
+      "category": "AI & Data Science",
+      "synonyms": ["torch"]
+    },
+    "TensorFlow": {
+      "category": "AI & Data Science",
+      "synonyms": ["tf", "keras"]
+    },
+    "pandas": {
+      "category": "AI & Data Science",
+      "synonyms": []
+    },
+    "NumPy": {
+      "category": "AI & Data Science",
+      "synonyms": ["numpy"]
+    },
+    "Data Analysis": {
+      "category": "AI & Data Science",
+      "synonyms": ["data analytics", "exploratory data analysis", "eda"]
+    },
+    "Power BI": {
+      "category": "BI & Reporting",
+      "synonyms": ["powerbi"]
+    },
+    "Tableau": {
+      "category": "BI & Reporting",
+      "synonyms": []
+    },
+    "Eclipse BIRT": {
+      "category": "BI & Reporting",
+      "synonyms": ["birt", "birt reporting", "birt reports"]
+    },
+    "Docker": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["containerization", "dockerfile"]
+    },
+    "Kubernetes": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["k8s"]
+    },
+    "AWS": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["amazon web services", "ec2", "s3", "lambda"]
+    },
+    "Azure": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["microsoft azure"]
+    },
+    "GCP": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["google cloud", "google cloud platform"]
+    },
+    "CI/CD": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["cicd", "continuous integration", "continuous delivery", "github actions", "jenkins"]
+    },
+    "Linux": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["ubuntu", "bash", "shell scripting", "unix"]
+    },
+    "Terraform": {
+      "category": "Cloud & DevOps",
+      "synonyms": ["infrastructure as code", "iac"]
+    },
+    "Git": {
+      "category": "Tools & Practices",
+      "synonyms": ["github", "gitlab", "version control"]
+    },
+    "pytest": {
+      "category": "Testing",
+      "synonyms": ["py.test", "unit testing", "automated testing"]
+    },
+    "Selenium": {
+      "category": "Testing",
+      "synonyms": []
+    },
+    "Agile": {
+      "category": "Tools & Practices",
+      "synonyms": ["scrum", "kanban", "jira"]
+    },
+    "Data Structures & Algorithms": {
+      "category": "Core CS",
+      "synonyms": ["dsa", "data structures", "algorithms"]
+    },
+    "System Design": {
+      "category": "Architecture",
+      "synonyms": ["distributed systems", "scalability"]
+    },
+    "Excel": {
+      "category": "BI & Reporting",
+      "synonyms": ["microsoft excel", "ms excel", "pivot tables"]
+    }
+  },
+  "certifications": {
+    "AWS Certified Solutions Architect": [
+      "aws certified solutions architect",
+      "aws solutions architect associate",
+      "aws solutions architect professional"
+    ],
+    "AWS Certified Developer": [
+      "aws certified developer",
+      "aws developer associate"
+    ],
+    "AWS Certified Cloud Practitioner": [
+      "aws certified cloud practitioner",
+      "aws cloud practitioner"
+    ],
+    "AWS Certified Machine Learning": [
+      "aws certified machine learning"
+    ],
+    "Microsoft Certified: Azure Fundamentals": [
+      "az-900",
+      "azure fundamentals"
+    ],
+    "Microsoft Certified: Azure Developer": [
+      "az-204",
+      "azure developer associate"
+    ],
+    "Google Cloud Associate Cloud Engineer": [
+      "google cloud associate cloud engineer",
+      "gcp associate cloud engineer",
+      "ace certification"
+    ],
+    "Google Cloud Professional Data Engineer": [
+      "google cloud professional data engineer",
+      "professional data engineer"
+    ],
+    "TensorFlow Developer Certificate": [
+      "tensorflow developer certificate",
+      "tensorflow developer certification"
+    ],
+    "CKA (Certified Kubernetes Administrator)": [
+      "certified kubernetes administrator",
+      "cka"
+    ],
+    "CKAD (Certified Kubernetes Application Developer)": [
+      "certified kubernetes application developer",
+      "ckad"
+    ],
+    "Docker Certified Associate": [
+      "docker certified associate"
+    ],
+    "Oracle Certified Java Programmer": [
+      "oracle certified professional java",
+      "oracle certified associate java",
+      "ocp java",
+      "oca java",
+      "oracle certified java"
+    ],
+    "PCEP / PCAP Python Certification": [
+      "pcap",
+      "pcep",
+      "certified associate in python programming"
+    ],
+    "Cisco CCNA": [
+      "ccna",
+      "cisco certified network associate"
+    ],
+    "CompTIA Security+": [
+      "comptia security+",
+      "security+"
+    ],
+    "Scrum Master (CSM/PSM)": [
+      "certified scrum master",
+      "csm",
+      "psm i",
+      "professional scrum master"
+    ],
+    "DeepLearning.AI Specialization": [
+      "deeplearning.ai",
+      "deep learning specialization",
+      "machine learning specialization"
+    ],
+    "Google Data Analytics Certificate": [
+      "google data analytics"
+    ],
+    "HashiCorp Terraform Associate": [
+      "terraform associate",
+      "hashicorp certified: terraform associate"
+    ]
+  }
+}

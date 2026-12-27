@@ -1,0 +1,30 @@
+{
+  "note": "Fictional baseline manual ranking for scripts/compare_rankings.py. Edit the 'manual_rank' values to reflect your own judgment.",
+  "job_description_file": "sample_job_description.txt",
+  "candidates": [
+    {
+      "filename": "priya_nair_backend_ml.pdf",
+      "manual_rank": 1
+    },
+    {
+      "filename": "rohan_deshmukh_backend.docx",
+      "manual_rank": 2
+    },
+    {
+      "filename": "ananya_sharma_fullstack.txt",
+      "manual_rank": 3
+    },
+    {
+      "filename": "vikram_patel_cpp_systems.pdf",
+      "manual_rank": 4
+    },
+    {
+      "filename": "neha_kulkarni_data_intern.docx",
+      "manual_rank": 5
+    },
+    {
+      "filename": "siddharth_rao_marketing.txt",
+      "manual_rank": 6
+    }
+  ]
+}

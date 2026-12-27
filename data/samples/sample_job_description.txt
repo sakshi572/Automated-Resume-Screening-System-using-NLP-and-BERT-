@@ -1,0 +1,19 @@
+Backend & NLP Software Engineer (Sample Role)
+
+We are hiring a Backend & NLP Software Engineer with 3+ years of experience building scalable REST APIs and applied machine learning services.
+
+Required Skills:
+- Strong programming in Python and SQL (PostgreSQL or SQLite preferred)
+- Backend frameworks: FastAPI, REST API design
+- Containerization and DevOps: Docker, CI/CD, Git, Linux
+- Applied NLP and ML: scikit-learn, NLP, pandas
+- Automated testing with pytest
+
+Preferred Certifications:
+- AWS Certified Developer
+- TensorFlow Developer Certificate
+
+Responsibilities:
+- Build, test, and deploy production FastAPI microservices using Docker and CI/CD pipelines.
+- Implement NLP text extraction and semantic similarity workflows backed by SQL databases.
+- Collaborate in Agile teams with clear code reviews and unit tests.

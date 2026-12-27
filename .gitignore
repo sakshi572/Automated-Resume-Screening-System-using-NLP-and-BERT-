@@ -1,0 +1,53 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets (never commit Kaggle dataset or processed dumps)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Real resumes (only commit fictional sample resumes inside data/samples/)
+*.pdf
+*.docx
+!data/samples/*.pdf
+!data/samples/*.docx
+uploads/
+real_resumes/
+
+# Trained models & generated ML evaluation outputs
+models/*
+!models/.gitkeep
+
+# SQLite databases & journals
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Generated report outputs (keep .rptdesign templates)
+reports/*.pdf
+reports/*.html
+reports/*.xlsx
+reports/*.csv
+reports/lib/*.jar
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
